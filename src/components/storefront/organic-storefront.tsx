@@ -8,10 +8,7 @@ import {
   Check,
   Mail,
   MessageCircle,
-  Minus,
-  Plus,
   Search,
-  ShoppingBasket,
   X,
 } from "lucide-react"
 import {
@@ -28,10 +25,10 @@ import {
 import { organicStoreConfig } from "@/lib/organic-config"
 import {
   createInquiryUrl,
-  createProductOrderUrl,
-  formatINR,
+  createProductQuoteUrl,
 } from "@/lib/whatsapp"
 
+import { ExportSourcingSections } from "./export-sourcing-sections"
 import { StorefrontTestimonials } from "./storefront-testimonials"
 
 const placeholderImage = "/images/products/placeholder.svg"
@@ -174,10 +171,6 @@ function ProductCard({
         <p className="mt-2 line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">
           {product.description}
         </p>
-        <div className="mt-4 flex items-baseline justify-between gap-2">
-          <span className="text-lg font-semibold text-foreground">{formatINR(product.price)}</span>
-          <span className="text-xs text-muted-foreground">{product.packSize}</span>
-        </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button
             type="button"
@@ -187,13 +180,13 @@ function ProductCard({
             View details
           </button>
           <a
-            href={createProductOrderUrl(product, 1)}
+            href={createProductQuoteUrl(product)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Order ${product.name} on WhatsApp`}
+            aria-label={`Request a quote for ${product.name} on WhatsApp`}
             className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-store-primary px-2 text-xs font-semibold text-store-primary-foreground transition-colors hover:bg-store-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground sm:gap-2 sm:px-3 sm:text-sm"
           >
-            Order
+            WhatsApp quote
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
@@ -206,7 +199,6 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [query, setQuery] = useState(initialQuery)
   const [selectedProduct, setSelectedProduct] = useState<StorefrontProduct | null>(null)
-  const [quantity, setQuantity] = useState(1)
 
   const filteredProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("en-IN")
@@ -226,32 +218,34 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
 
   function showProduct(product: StorefrontProduct) {
     setSelectedProduct(product)
-    setQuantity(1)
   }
 
   return (
     <>
       <section
         id="home"
-        className="store-hero scroll-mt-24 border-b border-border bg-store-panel"
+        className="store-hero craft-border scroll-mt-24 border-b border-border bg-store-panel"
       >
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:py-20">
           <div className="max-w-xl">
-            <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-              Pantry essentials and homeware
+            <h1 className="font-serif text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
+              Rooted in rural India. Ready for export.
             </h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Shop organic turmeric, dry fruit treats, block-printed textiles, and wooden homeware.
+              Explore handcrafted textiles, wooden gifts, reusable canvas totes, and pantry goods from India. Our collection takes inspiration from the materials and skills of rural artisan communities.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a
                 href="#shop"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-store-primary px-6 text-sm font-semibold text-store-primary-foreground transition-colors hover:bg-store-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
-                Shop our products
+                Explore the export catalog
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+            <a href={createInquiryUrl()} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-store-link underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">
+              For bulk pricing, ask for a quote on WhatsApp.
+            </a>
           </div>
           <HeroProductGallery onViewDetails={showProduct} />
         </div>
@@ -262,7 +256,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Shop all products
+                Export products
               </h2>
             </div>
             <div className="relative w-full lg:max-w-sm">
@@ -366,6 +360,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
         </div>
       </section>
 
+      <ExportSourcingSections />
       <StorefrontTestimonials />
 
       <section id="contact" className="scroll-mt-24 bg-background py-16 sm:py-20">
@@ -380,8 +375,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
                   Let’s talk good food.
                 </h2>
                 <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">
-                  Have a question about a product or an order? Send us a message
-                  and we’ll be glad to help.
+                  For bulk pricing, ask for a quote on WhatsApp. Include the product, estimated quantity, and destination country.
                 </p>
                 <a
                   href={createInquiryUrl()}
@@ -424,8 +418,8 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
             <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <div className="relative aspect-square min-h-64 min-w-0 bg-muted md:aspect-auto md:min-h-[520px]">
                 <ProductImage
-                  src={selectedProduct.image}
-                  alt={selectedProduct.imageAlt}
+                  src={selectedProduct.detailImage?.src ?? selectedProduct.image}
+                  alt={selectedProduct.detailImage?.alt ?? selectedProduct.imageAlt}
                   sizes="(max-width: 768px) 90vw, 40vw"
                   className="object-cover"
                 />
@@ -440,14 +434,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
                 <DialogDescription className="mt-3 text-sm leading-6 text-muted-foreground">
                   {selectedProduct.description}
                 </DialogDescription>
-                <div className="mt-5 flex items-center justify-between border-y border-border py-4">
-                  <span className="text-xl font-semibold text-foreground">
-                    {formatINR(selectedProduct.price)}
-                  </span>
-                  <span className="rounded-lg bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground">
-                    Pack size: {selectedProduct.packSize}
-                  </span>
-                </div>
+                <p className="mt-5 border-y border-border py-3 text-sm text-muted-foreground">Pack size: {selectedProduct.packSize}</p>
                 <ul className="mt-5 space-y-3">
                   {selectedProduct.details.map((detail) => (
                     <li key={detail} className="flex gap-2.5 text-sm leading-5 text-muted-foreground">
@@ -456,45 +443,15 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6">
-                  <p className="text-sm font-semibold text-foreground">Quantity</p>
-                  <div className="mt-2 flex w-fit items-center rounded-lg border border-border bg-card">
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((current) => Math.max(1, current - 1))}
-                      disabled={quantity <= 1}
-                      aria-label={`Decrease ${selectedProduct.name} quantity`}
-                      className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-ring"
-                    >
-                      <Minus className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <span className="min-w-10 text-center text-sm font-semibold" aria-live="polite">
-                      {quantity}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((current) => current + 1)}
-                      aria-label={`Increase ${selectedProduct.name} quantity`}
-                      className="flex h-11 w-11 items-center justify-center rounded-lg text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
-                    >
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-                <div className="mt-5 flex items-center justify-between rounded-xl bg-muted px-4 py-3">
-                  <span className="text-sm text-muted-foreground">Subtotal</span>
-                  <span className="font-semibold text-foreground">
-                    {formatINR(selectedProduct.price * quantity)}
-                  </span>
-                </div>
+                <p className="mt-5 text-sm font-medium text-foreground">For bulk pricing, ask for a quote on WhatsApp.</p>
                 <a
-                  href={createProductOrderUrl(selectedProduct, quantity)}
+                  href={createProductQuoteUrl(selectedProduct)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-store-primary px-5 text-sm font-semibold text-store-primary-foreground transition-colors hover:bg-store-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                 >
-                  <ShoppingBasket className="h-4 w-4" aria-hidden="true" />
-                  Order on WhatsApp
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Request a quote on WhatsApp
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">

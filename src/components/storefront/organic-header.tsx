@@ -10,8 +10,9 @@ import { ThemeToggle } from "./theme-toggle"
 
 const links = [
   { label: "Home", href: "/#home" },
-  { label: "Shop", href: "/#shop" },
-  { label: "Testimonials", href: "/#testimonials" },
+  { label: "Products", href: "/#shop" },
+  { label: "Artisan story", href: "/#artisans" },
+  { label: "Allied products", href: "/#allied" },
   { label: "Contact", href: "/#contact" },
 ]
 

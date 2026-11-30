@@ -1,42 +1,34 @@
 import { organicStoreConfig } from "@/lib/organic-config"
 import type { StorefrontProduct } from "@/data/products"
 
-const inrFormatter = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-})
-
-export function formatINR(amount: number): string {
-  return inrFormatter.format(amount)
-}
-
-export function createWhatsAppUrl(message: string): string {
+function createWhatsAppUrl(message: string): string {
   return `/api/whatsapp?text=${encodeURIComponent(message)}`
 }
 
-export function createProductOrderUrl(
-  product: StorefrontProduct,
-  quantity: number
-): string {
-  const subtotal = product.price * quantity
+export function createProductQuoteUrl(product: StorefrontProduct): string {
   const message = [
-    `Hello! I would like to order from ${organicStoreConfig.name}.`,
+    "Hello! I’d like a bulk export quote from " + organicStoreConfig.name + ".",
     "",
-    `Product: ${product.name}`,
-    `Pack size: ${product.packSize}`,
-    `Quantity: ${quantity}`,
-    `Price per pack: ${formatINR(product.price)}`,
-    `Subtotal: ${formatINR(subtotal)}`,
+    "Product: " + product.name,
+    "Pack size: " + product.packSize,
+    "Estimated quantity: ",
+    "Destination country: ",
+    "Packaging or other requirements: ",
     "",
-    "Please confirm availability and delivery details.",
+    "Please share availability, lead time, and a quote.",
   ].join("\n")
 
   return createWhatsAppUrl(message)
 }
 
+export function createAlliedInquiryUrl(): string {
+  return createWhatsAppUrl(
+    "Hello! I’d like to enquire about allied products for export.\n\nProduct or requirement: \nEstimated quantity: \nDestination country: "
+  )
+}
+
 export function createInquiryUrl(): string {
   return createWhatsAppUrl(
-    `Hello! I have a question for ${organicStoreConfig.name}.`
+    `Hello! I’d like to discuss a bulk export enquiry with ${organicStoreConfig.name}.`
   )
 }

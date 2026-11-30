@@ -13,7 +13,7 @@ export function OrganicFooter() {
               {organicStoreConfig.name}
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
-              Pantry essentials, home textiles, and wooden homeware.
+              Indian craft, reusable textiles, wooden gifts, and pantry goods for export.
             </p>
           </div>
 
@@ -23,7 +23,9 @@ export function OrganicFooter() {
             </h2>
             <ul className="mt-4 space-y-3">
               {[
-                ["Shop all products", "/#shop"],
+                ["Export products", "/#shop"],
+                ["Artisan story", "/#artisans"],
+                ["Allied products", "/#allied"],
                 ["Testimonials", "/#testimonials"],
                 ["Contact", "/#contact"],
               ].map(([label, href]) => (
@@ -57,9 +59,9 @@ export function OrganicFooter() {
         <div className="border-t border-border">
           <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-xs leading-5 text-muted-foreground sm:px-8 md:flex-row md:items-center md:justify-between">
             <p>
-              © {new Date().getFullYear()} {organicStoreConfig.name}. Demo storefront.
+              © {new Date().getFullYear()} {organicStoreConfig.name}.
             </p>
-            <p>Product details and prices are illustrative and must be verified before launch.</p>
+            <p>For bulk pricing, ask for a quote on WhatsApp.</p>
           </div>
         </div>
       </footer>

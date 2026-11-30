@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: `%s | ${organicStoreConfig.name}`,
   },
   description:
-    "Browse organic turmeric, dry fruit treats, home textiles, and wooden homeware from Nature's Basket.",
+    "Explore Indian textiles, reusable canvas totes, wooden gifts, and pantry goods for export. Contact Nature’s Basket for a bulk quote.",
   metadataBase: new URL(siteConfig.url),
   openGraph: {
     type: "website",

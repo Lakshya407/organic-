@@ -5,7 +5,7 @@ import { organicStoreConfig } from "@/lib/organic-config"
 export const metadata: Metadata = {
   title: `${organicStoreConfig.name} — ${organicStoreConfig.tagline}`,
   description:
-    "Browse organic turmeric, dry fruit treats, home textiles, and wooden homeware from Nature's Basket.",
+    "Explore Indian textiles, reusable canvas totes, wooden gifts, and pantry goods for export. Contact Nature’s Basket for a bulk quote.",
   alternates: { canonical: "/" },
 }
 
