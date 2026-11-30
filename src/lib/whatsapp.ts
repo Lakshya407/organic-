@@ -12,7 +12,7 @@ export function formatINR(amount: number): string {
 }
 
 export function createWhatsAppUrl(message: string): string {
-  return `https://wa.me/${organicStoreConfig.whatsappNumber}?text=${encodeURIComponent(message)}`
+  return `/api/whatsapp?text=${encodeURIComponent(message)}`
 }
 
 export function createProductOrderUrl(

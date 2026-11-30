@@ -14,7 +14,7 @@ export function AnnouncementBar() {
   if (dismissed) return null
 
   return (
-    <div className="relative border-b border-border bg-store-panel px-4 py-2.5 text-center text-xs font-medium text-muted-foreground sm:text-sm">
+    <div className="relative border-b border-border bg-store-pink px-4 py-2.5 text-center text-xs font-medium text-muted-foreground sm:text-sm">
       <p>{organicStoreConfig.tagline}</p>
       <button
         onClick={handleDismiss}

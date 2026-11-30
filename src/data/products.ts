@@ -10,18 +10,6 @@
   details: string[]
 }
 
-export const featuredTextiles: StorefrontProduct = {
-  id: "block-printed-bedsheets-curtains",
-  name: "Block-Printed Bedsheets & Curtains",
-  category: "Home Textiles",
-  price: 1290,
-  packSize: "1 piece",
-  description: "Block-printed textiles for beds and windows.",
-  image: "/images/organic/block-printed-bedsheets-curtains.webp",
-  imageAlt: "Block-printed bedding beside patterned curtains",
-  details: ["Choose a bedsheet or curtain", "Ask about available prints and dimensions"],
-}
-
 export const products: StorefrontProduct[] = [
   {
     id: "organic-turmeric",
@@ -45,7 +33,17 @@ export const products: StorefrontProduct[] = [
     imageAlt: "Folded dohars and a blanket with visible quilting",
     details: ["Choose a dohar or quilted blanket", "Ask about available sizes and patterns"],
   },
-  featuredTextiles,
+  {
+    id: "block-printed-bedsheets-curtains",
+    name: "Block-Printed Bedsheets & Curtains",
+    category: "Home Textiles",
+    price: 1290,
+    packSize: "1 piece",
+    description: "Block-printed textiles for beds and windows.",
+    image: "/images/organic/block-printed-bedsheets-curtains.webp",
+    imageAlt: "Block-printed bedding beside patterned curtains",
+    details: ["Choose a bedsheet or curtain", "Ask about available prints and dimensions"],
+  },
   {
     id: "wooden-trays-bowls-boxes",
     name: "Wooden Trays, Bowls & Boxes",

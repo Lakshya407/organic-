@@ -1,8 +1,9 @@
 "use client"
 
 import Image from "next/image"
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import {
+  ArrowLeft,
   ArrowRight,
   Check,
   Mail,
@@ -20,7 +21,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import {
-  featuredTextiles,
   productCategories,
   products,
   type StorefrontProduct,
@@ -32,19 +32,21 @@ import {
   formatINR,
 } from "@/lib/whatsapp"
 
+import { StorefrontTestimonials } from "./storefront-testimonials"
+
 const placeholderImage = "/images/products/placeholder.svg"
 
 function ProductImage({
   src,
   alt,
   className,
-  priority = false,
+  eager = false,
   sizes = "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 25vw",
 }: {
   src: string
   alt: string
   className?: string
-  priority?: boolean
+  eager?: boolean
   sizes?: string
 }) {
   const [failed, setFailed] = useState(false)
@@ -54,13 +56,96 @@ function ProductImage({
       src={failed ? placeholderImage : src}
       alt={alt}
       fill
-      priority={priority}
+      loading={eager ? "eager" : "lazy"}
       sizes={sizes}
       className={className}
       onError={() => setFailed(true)}
     />
   )
 }
+
+function HeroProductGallery({
+  onViewDetails,
+}: {
+  onViewDetails: (product: StorefrontProduct) => void
+}) {
+  const gallery = useRef<HTMLUListElement>(null)
+
+  function scrollProducts(direction: number) {
+    const track = gallery.current
+    const first = track?.children[0]
+    const second = track?.children[1]
+    if (!track || !first || !second) return
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    track.scrollBy({
+      left: direction * step,
+      behavior: reducedMotion ? "auto" : "smooth",
+    })
+  }
+
+  return (
+    <div className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 id="hero-products-label" className="font-semibold text-foreground">
+          Explore the collection
+        </h2>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            aria-label="Scroll products left"
+            aria-controls="hero-products"
+            onClick={() => scrollProducts(-1)}
+            className="grid size-10 place-items-center rounded-lg border border-border hover:bg-store-panel focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <ArrowLeft className="size-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Scroll products right"
+            aria-controls="hero-products"
+            onClick={() => scrollProducts(1)}
+            className="grid size-10 place-items-center rounded-lg border border-border hover:bg-store-panel focus-visible:outline-2 focus-visible:outline-ring"
+          >
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <ul
+        id="hero-products"
+        ref={gallery}
+        tabIndex={0}
+        aria-labelledby="hero-products-label"
+        className="hero-product-scroll flex snap-x snap-mandatory gap-3 overflow-x-scroll pb-3 focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        {products.map((product, index) => (
+          <li key={product.id} className="w-[82%] shrink-0 snap-start sm:w-[47%]">
+            <button
+              type="button"
+              onClick={() => onViewDetails(product)}
+              className="group block h-full w-full overflow-hidden rounded-xl border border-border bg-background text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+            >
+              <div className="relative aspect-square overflow-hidden bg-muted">
+                <ProductImage
+                  src={product.image}
+                  alt=""
+                  eager={index < 2}
+                  sizes="(max-width: 640px) 75vw, (max-width: 1024px) 45vw, 25vw"
+                  className="object-cover motion-safe:transition-transform motion-safe:group-hover:scale-105"
+                />
+              </div>
+              <span className="flex items-center justify-between gap-3 p-3 text-sm font-semibold text-foreground">
+                {product.name}
+                <ArrowRight className="size-4 shrink-0 text-store-link" aria-hidden="true" />
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 
 function ProductCard({
   product,
@@ -150,7 +235,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
         id="home"
         className="store-hero scroll-mt-24 border-b border-border bg-store-panel"
       >
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1fr_1.06fr] lg:gap-16 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:py-20">
           <div className="max-w-xl">
             <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
               Pantry essentials and homeware
@@ -168,17 +253,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
               </a>
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[650px] lg:ml-auto">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted lg:aspect-[7/5]">
-              <ProductImage
-                src={featuredTextiles.image}
-                alt={featuredTextiles.imageAlt}
-                priority
-                sizes="(max-width: 1024px) 90vw, 55vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
+          <HeroProductGallery onViewDetails={showProduct} />
         </div>
       </section>
 
@@ -291,6 +366,8 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
         </div>
       </section>
 
+      <StorefrontTestimonials />
+
       <section id="contact" className="scroll-mt-24 bg-background py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="rounded-xl border border-border bg-store-panel px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
@@ -321,7 +398,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
                 <ContactDetail
                   icon={<MessageCircle className="h-5 w-5" />}
                   label="WhatsApp"
-                  value={organicStoreConfig.whatsappDisplayNumber}
+                  value="Start a WhatsApp chat"
                   href={createInquiryUrl()}
                 />
                 <ContactDetail
@@ -364,7 +441,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
                   {selectedProduct.description}
                 </DialogDescription>
                 <div className="mt-5 flex items-center justify-between border-y border-border py-4">
-                  <span className="text-xl font-semibold text-store-primary">
+                  <span className="text-xl font-semibold text-foreground">
                     {formatINR(selectedProduct.price)}
                   </span>
                   <span className="rounded-lg bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground">
@@ -406,7 +483,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
                 </div>
                 <div className="mt-5 flex items-center justify-between rounded-xl bg-muted px-4 py-3">
                   <span className="text-sm text-muted-foreground">Subtotal</span>
-                  <span className="font-semibold text-store-primary">
+                  <span className="font-semibold text-foreground">
                     {formatINR(selectedProduct.price * quantity)}
                   </span>
                 </div>

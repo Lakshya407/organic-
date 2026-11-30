@@ -11,6 +11,7 @@ import { ThemeToggle } from "./theme-toggle"
 const links = [
   { label: "Home", href: "/#home" },
   { label: "Shop", href: "/#shop" },
+  { label: "Testimonials", href: "/#testimonials" },
   { label: "Contact", href: "/#contact" },
 ]
 
