@@ -232,7 +232,7 @@ export function OrganicStorefront({ initialQuery }: { initialQuery: string }) {
               Rooted in rural India. Ready for export.
             </h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-              Explore handcrafted textiles, wooden gifts, reusable canvas totes, and pantry goods from India. Our collection takes inspiration from the materials and skills of rural artisan communities.
+              Explore handcrafted textiles, wooden gifts, reusable canvas totes, snacks, and kitchen spices from India. Our collection takes inspiration from the materials and skills of rural artisan communities.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a

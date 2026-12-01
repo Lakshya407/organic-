@@ -13,7 +13,7 @@ export function OrganicFooter() {
               {organicStoreConfig.name}
             </Link>
             <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">
-              Indian craft, reusable textiles, wooden gifts, and pantry goods for export.
+              Indian craft, reusable textiles, wooden gifts, snacks, and kitchen spices for export.
             </p>
           </div>
 

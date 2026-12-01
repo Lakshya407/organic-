@@ -14,7 +14,7 @@ export const products: StorefrontProduct[] = [
   {
     id: "organic-turmeric",
     name: "Organic Turmeric",
-    category: "Pantry",
+    category: "Kitchen Spices",
     packSize: "250 g",
     description: "Ground turmeric for curries, dals, and everyday cooking.",
     image: "/images/organic/organic-turmeric.webp",
@@ -55,7 +55,7 @@ export const products: StorefrontProduct[] = [
   {
     id: "dry-fruit-laddoos-bites",
     name: "Dry Fruit Laddoos & Bites",
-    category: "Pantry",
+    category: "Snacks",
     packSize: "1 pack",
     description: "Dry fruit laddoos and bite-sized treats for sharing or snacking.",
     image: "/images/organic/dry-fruit-laddoos-bites.webp",
